@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Service Bill - {{ battery.battery_id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header text-center no-print">
+                <h4><i class="fas fa-file-invoice me-2"></i>Service Bill</h4>
+            </div>
+            <div class="card-body" id="bill-content">
+                <!-- Bill Header -->
+                <div class="text-center mb-3">
+                    {% set shop_name = get_shop_name() %}
+                    <h2>{{ shop_name.upper() if shop_name else 'BATTERY REPAIR SERVICE' }}</h2>
+                    <p class="mb-1">Service Bill</p>
+                    <hr>
+                </div>
+                
+                <!-- Bill Details -->
+                <div class="row mb-2">
+                    <div class="col-6">
+                        <strong>Bill No:</strong> BILL-{{ battery.battery_id }}<br>
+                        <strong>Battery ID:</strong> {{ battery.battery_id }}
+                    </div>
+                    <div class="col-6 text-end">
+                        <strong>Bill Date:</strong> {{ battery.inward_date.strftime('%d/%m/%Y') }}<br>
+                        <strong>Received Date:</strong> {{ battery.inward_date.strftime('%d/%m/%Y') }}
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Customer Details -->
+                <div class="row mb-2">
+                    <div class="col-md-6">
+                        <h6><strong>Customer Details:</strong></h6>
+                        <address>
+                            <strong>{{ battery.customer.name }}</strong><br>
+                            Mobile: {{ battery.customer.mobile }}
+                            {% if battery.customer.mobile_secondary %}
+                            <br>Secondary: {{ battery.customer.mobile_secondary }}
+                            {% endif %}
+                        </address>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><strong>Battery Details:</strong></h6>
+                        <p>
+                            Type: {{ battery.battery_type }}<br>
+                            Voltage: {{ battery.voltage }}<br>
+                            Capacity: {{ battery.capacity }}
+                        </p>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Service Details -->
+                <div class="mb-2">
+                    <h6><strong>Service History:</strong></h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Comments</th>
+                                    <th>Technician</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for history in battery.status_history %}
+                                <tr>
+                                    <td>{{ history.updated_at.strftime('%d/%m/%y') }}</td>
+                                    <td>{{ history.status }}</td>
+                                    <td>{{ history.comments or '-' }}</td>
+                                    <td>{{ history.user.full_name }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Materials Used Section -->
+                {% if materials_used %}
+                <div class="mb-2">
+                    <h6><strong>Materials Used:</strong></h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Qty</th>
+                                    <th>Unit Cost</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for material in materials_used %}
+                                <tr>
+                                    <td>{{ material.inventory_item.item_name }}</td>
+                                    <td>{{ material.quantity_used }} {{ material.inventory_item.unit }}</td>
+                                    <td>₹{{ "%.2f"|format(material.unit_cost) }}</td>
+                                    <td>₹{{ "%.2f"|format(material.total_cost) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <hr>
+                {% endif %}
+                
+                <!-- Billing Summary -->
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6><strong>Services Provided:</strong></h6>
+                        <ul>
+                            <li>Battery diagnosis and testing</li>
+                            <li>Repair and maintenance services</li>
+                            <li>Quality assurance testing</li>
+                            {% if materials_used %}
+                            <li>Replacement parts and materials</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-dark billing-summary">
+                            <div class="card-body bg-white text-dark">
+                                <h6><strong>Billing Summary</strong></h6>
+                                {% if grand_total == 0 %}
+                                <div class="alert alert-success p-2 mb-2">
+                                    <i class="fas fa-shield-alt me-1"></i><strong>WARRANTY SERVICE</strong><br>
+                                    <small>Service provided under warranty - No charges applicable</small>
+                                </div>
+                                {% endif %}
+                                <div class="d-flex justify-content-between text-dark">
+                                    <span>Service Charges:</span>
+                                    <span class="text-dark">₹{{ "%.2f"|format(battery.service_price) }}</span>
+                                </div>
+                                {% if battery.is_pickup and battery.pickup_charge > 0 %}
+                                <div class="d-flex justify-content-between text-dark">
+                                    <span>Pickup Service:</span>
+                                    <span class="text-dark">₹{{ "%.2f"|format(battery.pickup_charge) }}</span>
+                                </div>
+                                {% endif %}
+                                {% if materials_used and total_material_cost > 0 %}
+                                <div class="d-flex justify-content-between text-dark">
+                                    <span>Materials Used:</span>
+                                    <span class="text-dark">₹{{ "%.2f"|format(total_material_cost) }}</span>
+                                </div>
+                                {% endif %}
+                                <hr class="my-1 border-dark">
+                                <div class="d-flex justify-content-between text-dark">
+                                    <strong>Total Amount:</strong>
+                                    <strong class="text-dark">₹{{ "%.2f"|format(grand_total) }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Terms and Conditions -->
+                <div class="mb-2">
+                    <h6><strong>Terms & Conditions:</strong></h6>
+                    <ul class="small">
+                        <li>3 months warranty on repair services</li>
+                        <li>Battery must be collected within 30 days</li>
+                        <li>No warranty on battery physical damage</li>
+                        <li>Payment due upon collection</li>
+                    </ul>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <p class="mb-1"><strong>Status: {{ battery.status }}</strong></p>
+                    <small class="text-muted">Thank you for your business!</small>
+                </div>
+            </div>
+            <div class="card-footer no-print">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button onclick="window.print()" class="btn btn-success me-2">
+                            <i class="fas fa-print me-1"></i>Print Bill
+                        </button>
+                        <a href="{{ url_for('main.search') }}" class="btn btn-secondary">
+                            <i class="fas fa-search me-1"></i>Back to Search
+                        </a>
+                    </div>
+                    {% if current_user.role in ['shop_staff', 'admin'] and battery.status == 'Ready' %}
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-end">
+                            <form method="POST" action="{{ url_for('main.mark_battery_delivered', battery_id=battery.id) }}" class="d-inline me-2">
+                                <input type="hidden" name="delivery_type" value="delivered">
+                                <input type="text" name="comments" placeholder="Delivery notes" class="form-control form-control-sm d-inline-block me-2" style="width: 200px;">
+                                <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm('Mark this battery as delivered to customer?')">
+                                    <i class="fas fa-truck me-1"></i>Mark Delivered
+                                </button>
+                            </form>
+                            
+                            <form method="POST" action="{{ url_for('main.mark_battery_delivered', battery_id=battery.id) }}" class="d-inline">
+                                <input type="hidden" name="delivery_type" value="returned">
+                                <input type="text" name="comments" placeholder="Return reason" class="form-control form-control-sm d-inline-block me-2" style="width: 200px;">
+                                <button type="submit" class="btn btn-info btn-sm" onclick="return confirm('Mark this battery as returned to customer?')">
+                                    <i class="fas fa-undo me-1"></i>Mark Returned
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if auto_print %}
+<script>
+    // Auto-print when page loads
+    window.addEventListener('load', function() {
+        window.print();
+    });
+</script>
+{% endif %}
+{% endblock %}

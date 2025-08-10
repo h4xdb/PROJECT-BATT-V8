@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Delivered Warranty Repairs{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4">
+                <i class="fas fa-truck me-2"></i>Delivered Warranty Repairs
+            </h3>
+
+            <!-- Summary Cards -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title">Total Delivered</h6>
+                                    <h4 class="mb-0">{{ warranty_repairs.total }}</h4>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="fas fa-check-circle fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title">Free Warranties</h6>
+                                    <h4 class="mb-0">{{ free_warranty_count }}</h4>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="fas fa-gift fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title">Warranty Revenue</h6>
+                                    <h4 class="mb-0">₹{{ "%.2f"|format(total_warranty_revenue) }}</h4>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="fas fa-rupee-sign fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivered Warranty Repairs Table -->
+            <div class="card">
+                <div class="card-body">
+                    {% if warranty_repairs.items %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Warranty ID</th>
+                                    <th>Original Battery</th>
+                                    <th>Customer</th>
+                                    <th>Battery Details</th>
+                                    <th>Warranty Type</th>
+                                    <th>Service Charge</th>
+                                    <th>Delivery Date</th>
+                                    <th>Decision</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for warranty in warranty_repairs.items %}
+                                <tr>
+                                    <td><strong>{{ warranty.warranty_repair_id }}</strong></td>
+                                    <td>{{ warranty.original_battery.battery_id }}</td>
+                                    <td>
+                                        {{ warranty.customer.name }}<br>
+                                        <small class="text-muted">{{ warranty.customer.mobile }}</small>
+                                    </td>
+                                    <td>
+                                        {{ warranty.battery_type }}<br>
+                                        <small class="text-muted">{{ warranty.voltage }} / {{ warranty.capacity }}</small>
+                                    </td>
+                                    <td>
+                                        {% if warranty.warranty_status == 'UNDER_WARRANTY' %}
+                                            <span class="badge bg-success">Under Warranty</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Out of Warranty</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if warranty.service_price > 0 %}
+                                            <span class="text-success fw-bold">₹{{ "%.2f"|format(warranty.service_price) }}</span>
+                                        {% else %}
+                                            <span class="badge bg-success">FREE</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if warranty.delivery_date %}
+                                            {{ warranty.delivery_date.strftime('%d/%m/%Y') }}<br>
+                                            <small class="text-muted">{{ warranty.delivery_date.strftime('%I:%M %p') }}</small>
+                                        {% else %}
+                                            <span class="text-muted">N/A</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if warranty.technician_decision == 'APPROVED_FREE' %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle me-1"></i>Approved Free
+                                            </span>
+                                        {% elif warranty.technician_decision == 'CHARGED' %}
+                                            <span class="badge bg-warning">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Charged
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Standard</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('main.warranty_bill', warranty_repair_id=warranty.id) }}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-receipt me-1"></i>View Bill
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    {% if warranty_repairs.pages > 1 %}
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            {% if warranty_repairs.has_prev %}
+                            <li class="page-item">
+                                <a class="page-link" href="{{ url_for('main.delivered_warranty_repairs', page=warranty_repairs.prev_num) }}">Previous</a>
+                            </li>
+                            {% endif %}
+                            {% for page_num in warranty_repairs.iter_pages() %}
+                                {% if page_num %}
+                                    {% if page_num != warranty_repairs.page %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ url_for('main.delivered_warranty_repairs', page=page_num) }}">{{ page_num }}</a>
+                                    </li>
+                                    {% else %}
+                                    <li class="page-item active">
+                                        <span class="page-link">{{ page_num }}</span>
+                                    </li>
+                                    {% endif %}
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">…</span>
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                            {% if warranty_repairs.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="{{ url_for('main.delivered_warranty_repairs', page=warranty_repairs.next_num) }}">Next</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+                    {% else %}
+                    <div class="text-center text-muted py-4">
+                        <h5><i class="fas fa-box-open me-2"></i>No Delivered Warranty Repairs</h5>
+                        <p>No warranty repairs have been delivered yet.</p>
+                        <a href="{{ url_for('main.warranty_repairs') }}" class="btn btn-primary">
+                            <i class="fas fa-arrow-left me-1"></i>View All Warranty Repairs
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,495 @@
+/*!
+ * Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2023 Fonticons, Inc.
+ */
+
+/* Font Faces */
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("webfonts/fa-regular-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("webfonts/fa-brands-400.woff2") format("woff2");
+}
+
+/* Base styles */
+.fa, .fas, .far, .fab, .fal, .fad, .fak {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+
+.far {
+  font-weight: 400;
+}
+
+.fab {
+  font-family: "Font Awesome 6 Brands";
+  font-weight: 400;
+}
+
+/* Icon definitions */
+.fa-home:before { content: "\f015"; }
+.fa-user:before { content: "\f007"; }
+.fa-cog:before { content: "\f013"; }
+.fa-search:before { content: "\f002"; }
+.fa-plus:before { content: "\f067"; }
+.fa-edit:before { content: "\f044"; }
+.fa-trash:before { content: "\f1f8"; }
+.fa-eye:before { content: "\f06e"; }
+.fa-download:before { content: "\f019"; }
+.fa-upload:before { content: "\f093"; }
+.fa-save:before { content: "\f0c7"; }
+.fa-print:before { content: "\f02f"; }
+.fa-envelope:before { content: "\f0e0"; }
+.fa-phone:before { content: "\f095"; }
+.fa-calendar:before { content: "\f073"; }
+.fa-clock:before { content: "\f017"; }
+.fa-check:before { content: "\f00c"; }
+.fa-times:before { content: "\f00d"; }
+.fa-exclamation-triangle:before { content: "\f071"; }
+.fa-info-circle:before { content: "\f05a"; }
+.fa-question-circle:before { content: "\f059"; }
+.fa-arrow-left:before { content: "\f060"; }
+.fa-arrow-right:before { content: "\f061"; }
+.fa-arrow-up:before { content: "\f062"; }
+.fa-arrow-down:before { content: "\f063"; }
+.fa-chevron-left:before { content: "\f053"; }
+.fa-chevron-right:before { content: "\f054"; }
+.fa-chevron-up:before { content: "\f077"; }
+.fa-chevron-down:before { content: "\f078"; }
+.fa-bars:before { content: "\f0c9"; }
+.fa-list:before { content: "\f03a"; }
+.fa-table:before { content: "\f0ce"; }
+.fa-th:before { content: "\f00a"; }
+.fa-th-large:before { content: "\f009"; }
+.fa-th-list:before { content: "\f00b"; }
+.fa-battery-half:before { content: "\f242"; }
+.fa-battery-full:before { content: "\f240"; }
+.fa-battery-empty:before { content: "\f244"; }
+.fa-bolt:before { content: "\f0e7"; }
+.fa-wrench:before { content: "\f0ad"; }
+.fa-tools:before { content: "\f7d9"; }
+.fa-screwdriver:before { content: "\f54a"; }
+.fa-hammer:before { content: "\f6e3"; }
+.fa-file:before { content: "\f15b"; }
+.fa-file-alt:before { content: "\f15c"; }
+.fa-folder:before { content: "\f07b"; }
+.fa-folder-open:before { content: "\f07c"; }
+.fa-copy:before { content: "\f0c5"; }
+.fa-cut:before { content: "\f0c4"; }
+.fa-paste:before { content: "\f0ea"; }
+.fa-undo:before { content: "\f0e2"; }
+.fa-redo:before { content: "\f01e"; }
+.fa-refresh:before { content: "\f021"; }
+.fa-reload:before { content: "\f021"; }
+.fa-sync:before { content: "\f021"; }
+.fa-lock:before { content: "\f023"; }
+.fa-unlock:before { content: "\f09c"; }
+.fa-key:before { content: "\f084"; }
+.fa-star:before { content: "\f005"; }
+.fa-heart:before { content: "\f004"; }
+.fa-thumbs-up:before { content: "\f164"; }
+.fa-thumbs-down:before { content: "\f165"; }
+.fa-comment:before { content: "\f075"; }
+.fa-comments:before { content: "\f086"; }
+.fa-share:before { content: "\f064"; }
+.fa-link:before { content: "\f0c1"; }
+.fa-unlink:before { content: "\f127"; }
+.fa-tag:before { content: "\f02b"; }
+.fa-tags:before { content: "\f02c"; }
+.fa-bookmark:before { content: "\f02e"; }
+.fa-flag:before { content: "\f024"; }
+.fa-map:before { content: "\f279"; }
+.fa-map-marker:before { content: "\f041"; }
+.fa-location-arrow:before { content: "\f124"; }
+.fa-compass:before { content: "\f14e"; }
+.fa-globe:before { content: "\f0ac"; }
+.fa-sun:before { content: "\f185"; }
+.fa-moon:before { content: "\f186"; }
+.fa-cloud:before { content: "\f0c2"; }
+.fa-umbrella:before { content: "\f0e9"; }
+.fa-snowflake:before { content: "\f2dc"; }
+.fa-fire:before { content: "\f06d"; }
+.fa-shield:before { content: "\f132"; }
+.fa-award:before { content: "\f559"; }
+.fa-trophy:before { content: "\f091"; }
+.fa-medal:before { content: "\f5a2"; }
+.fa-gift:before { content: "\f06b"; }
+.fa-bell:before { content: "\f0f3"; }
+.fa-volume-up:before { content: "\f028"; }
+.fa-volume-down:before { content: "\f027"; }
+.fa-volume-off:before { content: "\f026"; }
+.fa-music:before { content: "\f001"; }
+.fa-play:before { content: "\f04b"; }
+.fa-pause:before { content: "\f04c"; }
+.fa-stop:before { content: "\f04d"; }
+.fa-step-forward:before { content: "\f051"; }
+.fa-step-backward:before { content: "\f048"; }
+.fa-fast-forward:before { content: "\f050"; }
+.fa-fast-backward:before { content: "\f049"; }
+.fa-eject:before { content: "\f052"; }
+.fa-random:before { content: "\f074"; }
+.fa-repeat:before { content: "\f01e"; }
+.fa-microphone:before { content: "\f130"; }
+.fa-camera:before { content: "\f030"; }
+.fa-video:before { content: "\f03d"; }
+.fa-image:before { content: "\f03e"; }
+.fa-picture-o:before { content: "\f03e"; }
+.fa-users:before { content: "\f0c0"; }
+.fa-user-plus:before { content: "\f234"; }
+.fa-user-minus:before { content: "\f503"; }
+.fa-user-times:before { content: "\f235"; }
+.fa-user-check:before { content: "\f4fc"; }
+.fa-user-circle:before { content: "\f2bd"; }
+.fa-user-cog:before { content: "\f4fe"; }
+.fa-user-edit:before { content: "\f4ff"; }
+.fa-user-friends:before { content: "\f500"; }
+.fa-user-graduate:before { content: "\f501"; }
+.fa-user-lock:before { content: "\f502"; }
+.fa-user-shield:before { content: "\f505"; }
+.fa-user-tag:before { content: "\f507"; }
+.fa-user-tie:before { content: "\f508"; }
+.fa-address-book:before { content: "\f2b9"; }
+.fa-address-card:before { content: "\f2bb"; }
+.fa-id-badge:before { content: "\f2c1"; }
+.fa-id-card:before { content: "\f2c2"; }
+.fa-mobile:before { content: "\f10b"; }
+.fa-laptop:before { content: "\f109"; }
+.fa-desktop:before { content: "\f108"; }
+.fa-tablet:before { content: "\f10a"; }
+.fa-keyboard:before { content: "\f11c"; }
+.fa-mouse:before { content: "\f8cc"; }
+.fa-gamepad:before { content: "\f11b"; }
+.fa-headphones:before { content: "\f025"; }
+.fa-tv:before { content: "\f26c"; }
+.fa-wifi:before { content: "\f1eb"; }
+.fa-bluetooth:before { content: "\f293"; }
+.fa-usb:before { content: "\f287"; }
+.fa-database:before { content: "\f1c0"; }
+.fa-server:before { content: "\f233"; }
+.fa-hdd:before { content: "\f0a0"; }
+.fa-cd:before { content: "\f5f1"; }
+.fa-save:before { content: "\f0c7"; }
+.fa-floppy-disk:before { content: "\f0c7"; }
+.fa-memory:before { content: "\f538"; }
+.fa-microchip:before { content: "\f2db"; }
+.fa-sim-card:before { content: "\f7c4"; }
+.fa-sd-card:before { content: "\f7c2"; }
+.fa-plug:before { content: "\f1e6"; }
+.fa-power-off:before { content: "\f011"; }
+.fa-signal:before { content: "\f012"; }
+.fa-rss:before { content: "\f09e"; }
+.fa-wifi:before { content: "\f1eb"; }
+.fa-ethernet:before { content: "\f796"; }
+.fa-network-wired:before { content: "\f6ff"; }
+.fa-chart-bar:before { content: "\f080"; }
+.fa-chart-line:before { content: "\f201"; }
+.fa-chart-pie:before { content: "\f200"; }
+.fa-chart-area:before { content: "\f1fe"; }
+.fa-calculator:before { content: "\f1ec"; }
+.fa-abacus:before { content: "\f640"; }
+.fa-balance-scale:before { content: "\f24e"; }
+.fa-ruler:before { content: "\f545"; }
+.fa-ruler-horizontal:before { content: "\f547"; }
+.fa-ruler-vertical:before { content: "\f548"; }
+.fa-thermometer:before { content: "\f491"; }
+.fa-tachometer:before { content: "\f0e4"; }
+.fa-speedometer:before { content: "\f0e4"; }
+.fa-gauge:before { content: "\f624"; }
+.fa-stopwatch:before { content: "\f2f2"; }
+.fa-timer:before { content: "\f2f2"; }
+.fa-hourglass:before { content: "\f254"; }
+.fa-hourglass-start:before { content: "\f251"; }
+.fa-hourglass-half:before { content: "\f252"; }
+.fa-hourglass-end:before { content: "\f253"; }
+.fa-history:before { content: "\f1da"; }
+.fa-clock-o:before { content: "\f017"; }
+.fa-alarm-clock:before { content: "\f34e"; }
+.fa-stopwatch:before { content: "\f2f2"; }
+.fa-business-time:before { content: "\f64a"; }
+.fa-truck:before { content: "\f0d1"; }
+.fa-shipping-fast:before { content: "\f48b"; }
+.fa-dolly:before { content: "\f472"; }
+.fa-dolly-flatbed:before { content: "\f474"; }
+.fa-pallet:before { content: "\f482"; }
+.fa-boxes:before { content: "\f468"; }
+.fa-archive:before { content: "\f187"; }
+.fa-inventory:before { content: "\f480"; }
+.fa-warehouse:before { content: "\f494"; }
+.fa-forklift:before { content: "\f47a"; }
+.fa-conveyor-belt:before { content: "\f46e"; }
+.fa-package:before { content: "\f466"; }
+.fa-box:before { content: "\f466"; }
+.fa-box-open:before { content: "\f49e"; }
+.fa-shipping-timed:before { content: "\f48c"; }
+.fa-receipt:before { content: "\f543"; }
+.fa-money-bill:before { content: "\f0d6"; }
+.fa-money-bill-alt:before { content: "\f3d1"; }
+.fa-credit-card:before { content: "\f09d"; }
+.fa-coins:before { content: "\f51e"; }
+.fa-dollar-sign:before { content: "\f155"; }
+.fa-euro-sign:before { content: "\f153"; }
+.fa-pound-sign:before { content: "\f154"; }
+.fa-yen-sign:before { content: "\f157"; }
+.fa-rupee-sign:before { content: "\f156"; }
+.fa-won-sign:before { content: "\f159"; }
+.fa-bitcoin:before { content: "\f379"; }
+.fa-ethereum:before { content: "\f42e"; }
+.fa-piggy-bank:before { content: "\f4d3"; }
+.fa-wallet:before { content: "\f555"; }
+.fa-cash-register:before { content: "\f788"; }
+.fa-shopping-cart:before { content: "\f07a"; }
+.fa-shopping-bag:before { content: "\f290"; }
+.fa-shopping-basket:before { content: "\f291"; }
+.fa-store:before { content: "\f54e"; }
+.fa-store-alt:before { content: "\f54f"; }
+.fa-market:before { content: "\f54f"; }
+.fa-building:before { content: "\f1ad"; }
+.fa-industry:before { content: "\f275"; }
+.fa-factory:before { content: "\f275"; }
+.fa-hospital:before { content: "\f0f8"; }
+.fa-school:before { content: "\f549"; }
+.fa-university:before { content: "\f19c"; }
+.fa-graduation-cap:before { content: "\f19d"; }
+.fa-book:before { content: "\f02d"; }
+.fa-bookmark:before { content: "\f02e"; }
+.fa-library:before { content: "\f02d"; }
+.fa-pencil:before { content: "\f040"; }
+.fa-pen:before { content: "\f304"; }
+.fa-pencil-alt:before { content: "\f303"; }
+.fa-eraser:before { content: "\f12d"; }
+.fa-highlighter:before { content: "\f591"; }
+.fa-marker:before { content: "\f5a1"; }
+.fa-sticky-note:before { content: "\f249"; }
+.fa-paperclip:before { content: "\f0c6"; }
+.fa-stapler:before { content: "\f0c6"; }
+.fa-scissors:before { content: "\f0c4"; }
+.fa-tape:before { content: "\f4db"; }
+.fa-ruler-combined:before { content: "\f546"; }
+.fa-drafting-compass:before { content: "\f568"; }
+.fa-square:before { content: "\f0c8"; }
+.fa-circle:before { content: "\f111"; }
+.fa-triangle:before { content: "\f2ec"; }
+.fa-polygon:before { content: "\f617"; }
+.fa-shapes:before { content: "\f61f"; }
+.fa-cube:before { content: "\f1b2"; }
+.fa-cubes:before { content: "\f1b3"; }
+.fa-dice:before { content: "\f522"; }
+.fa-dice-one:before { content: "\f525"; }
+.fa-dice-two:before { content: "\f528"; }
+.fa-dice-three:before { content: "\f527"; }
+.fa-dice-four:before { content: "\f524"; }
+.fa-dice-five:before { content: "\f523"; }
+.fa-dice-six:before { content: "\f526"; }
+.fa-chess:before { content: "\f439"; }
+.fa-chess-king:before { content: "\f43f"; }
+.fa-chess-queen:before { content: "\f445"; }
+.fa-chess-rook:before { content: "\f447"; }
+.fa-chess-bishop:before { content: "\f43a"; }
+.fa-chess-knight:before { content: "\f441"; }
+.fa-chess-pawn:before { content: "\f443"; }
+.fa-chess-board:before { content: "\f43c"; }
+.fa-puzzle-piece:before { content: "\f12e"; }
+.fa-gamepad:before { content: "\f11b"; }
+.fa-bowling-ball:before { content: "\f436"; }
+.fa-ping-pong-paddle-ball:before { content: "\f450"; }
+.fa-table-tennis:before { content: "\f45d"; }
+.fa-volleyball-ball:before { content: "\f45f"; }
+.fa-baseball-ball:before { content: "\f433"; }
+.fa-basketball-ball:before { content: "\f434"; }
+.fa-football-ball:before { content: "\f44e"; }
+.fa-golf-ball:before { content: "\f450"; }
+.fa-hockey-puck:before { content: "\f453"; }
+.fa-running:before { content: "\f70c"; }
+.fa-walking:before { content: "\f554"; }
+.fa-hiking:before { content: "\f6ec"; }
+.fa-biking:before { content: "\f84a"; }
+.fa-swimming-pool:before { content: "\f5c5"; }
+.fa-swimmer:before { content: "\f5c4"; }
+.fa-skiing:before { content: "\f7c9"; }
+.fa-snowboarding:before { content: "\f7ce"; }
+.fa-skating:before { content: "\f7c5"; }
+.fa-horse:before { content: "\f6f0"; }
+.fa-horse-head:before { content: "\f7ab"; }
+.fa-dog:before { content: "\f6d3"; }
+.fa-cat:before { content: "\f6be"; }
+.fa-fish:before { content: "\f578"; }
+.fa-bird:before { content: "\f535"; }
+.fa-frog:before { content: "\f52e"; }
+.fa-spider:before { content: "\f717"; }
+.fa-tree:before { content: "\f1bb"; }
+.fa-seedling:before { content: "\f4d8"; }
+.fa-leaf:before { content: "\f06c"; }
+.fa-pagelines:before { content: "\f18c"; }
+.fa-apple-alt:before { content: "\f5d1"; }
+.fa-carrot:before { content: "\f787"; }
+.fa-lemon:before { content: "\f094"; }
+.fa-pepper-hot:before { content: "\f816"; }
+.fa-pizza-slice:before { content: "\f818"; }
+.fa-hamburger:before { content: "\f805"; }
+.fa-hotdog:before { content: "\f80f"; }
+.fa-ice-cream:before { content: "\f810"; }
+.fa-cookie:before { content: "\f563"; }
+.fa-birthday-cake:before { content: "\f1fd"; }
+.fa-wine-glass:before { content: "\f4e3"; }
+.fa-wine-bottle:before { content: "\f72f"; }
+.fa-beer:before { content: "\f0fc"; }
+.fa-cocktail:before { content: "\f561"; }
+.fa-coffee:before { content: "\f0f4"; }
+.fa-mug-hot:before { content: "\f7b6"; }
+.fa-glass-water:before { content: "\e4f4"; }
+.fa-glass-martini:before { content: "\f000"; }
+.fa-utensils:before { content: "\f2e7"; }
+.fa-utensil-spoon:before { content: "\f2e5"; }
+.fa-utensil-knife:before { content: "\f2e4"; }
+.fa-plate-wheat:before { content: "\e55a"; }
+.fa-bowl-food:before { content: "\e4c6"; }
+.fa-mortar-pestle:before { content: "\f5a7"; }
+.fa-blender:before { content: "\f517"; }
+.fa-pepper-hot:before { content: "\f816"; }
+.fa-seedling:before { content: "\f4d8"; }
+.fa-tractor:before { content: "\f722"; }
+.fa-car:before { content: "\f1b9"; }
+.fa-car-side:before { content: "\f5e4"; }
+.fa-bus:before { content: "\f207"; }
+.fa-taxi:before { content: "\f1ba"; }
+.fa-motorcycle:before { content: "\f21c"; }
+.fa-bicycle:before { content: "\f206"; }
+.fa-train:before { content: "\f238"; }
+.fa-subway:before { content: "\f239"; }
+.fa-plane:before { content: "\f072"; }
+.fa-helicopter:before { content: "\f533"; }
+.fa-rocket:before { content: "\f135"; }
+.fa-ship:before { content: "\f21a"; }
+.fa-anchor:before { content: "\f13d"; }
+.fa-road:before { content: "\f018"; }
+.fa-route:before { content: "\f4d7"; }
+.fa-map-signs:before { content: "\f277"; }
+.fa-traffic-light:before { content: "\f637"; }
+.fa-gas-pump:before { content: "\f52f"; }
+.fa-parking:before { content: "\f540"; }
+.fa-taxi:before { content: "\f1ba"; }
+.fa-bus-alt:before { content: "\f55e"; }
+.fa-shuttle-van:before { content: "\f5b6"; }
+.fa-ambulance:before { content: "\f0f9"; }
+.fa-fire-truck:before { content: "\f64d"; }
+.fa-police-car:before { content: "\f5de"; }
+.fa-tow-truck:before { content: "\f64c"; }
+.fa-snowplow:before { content: "\f7d2"; }
+.fa-construction:before { content: "\f85d"; }
+.fa-hard-hat:before { content: "\f807"; }
+.fa-hammer:before { content: "\f6e3"; }
+.fa-wrench:before { content: "\f0ad"; }
+.fa-screwdriver:before { content: "\f54a"; }
+.fa-drill:before { content: "\f864"; }
+.fa-saw:before { content: "\e252"; }
+.fa-toolbox:before { content: "\f552"; }
+.fa-level:before { content: "\e16c"; }
+.fa-measuring-tape:before { content: "\f756"; }
+.fa-compass:before { content: "\f14e"; }
+.fa-drafting-compass:before { content: "\f568"; }
+.fa-square-root-alt:before { content: "\f698"; }
+.fa-percentage:before { content: "\f295"; }
+.fa-infinity:before { content: "\f534"; }
+.fa-pi:before { content: "\f67e"; }
+.fa-sigma:before { content: "\f68b"; }
+.fa-function:before { content: "\f661"; }
+.fa-integral:before { content: "\f667"; }
+.fa-superscript:before { content: "\f12b"; }
+.fa-subscript:before { content: "\f12c"; }
+.fa-equals:before { content: "\f52c"; }
+.fa-not-equal:before { content: "\f53e"; }
+.fa-less-than:before { content: "\f536"; }
+.fa-greater-than:before { content: "\f531"; }
+.fa-less-than-equal:before { content: "\f537"; }
+.fa-greater-than-equal:before { content: "\f532"; }
+.fa-plus-minus:before { content: "\f067"; }
+.fa-divide:before { content: "\f529"; }
+.fa-times:before { content: "\f00d"; }
+.fa-minus:before { content: "\f068"; }
+.fa-plus:before { content: "\f067"; }
+.fa-angle-left:before { content: "\f104"; }
+.fa-angle-right:before { content: "\f105"; }
+.fa-angle-up:before { content: "\f106"; }
+.fa-angle-down:before { content: "\f107"; }
+.fa-angle-double-left:before { content: "\f100"; }
+.fa-angle-double-right:before { content: "\f101"; }
+.fa-angle-double-up:before { content: "\f102"; }
+.fa-angle-double-down:before { content: "\f103"; }
+.fa-sort:before { content: "\f0dc"; }
+.fa-sort-up:before { content: "\f0de"; }
+.fa-sort-down:before { content: "\f0dd"; }
+.fa-sort-alpha-up:before { content: "\f15e"; }
+.fa-sort-alpha-down:before { content: "\f15d"; }
+.fa-sort-amount-up:before { content: "\f161"; }
+.fa-sort-amount-down:before { content: "\f160"; }
+.fa-sort-numeric-up:before { content: "\f163"; }
+.fa-sort-numeric-down:before { content: "\f162"; }
+.fa-filter:before { content: "\f0b0"; }
+.fa-sliders-h:before { content: "\f1de"; }
+.fa-expand:before { content: "\f065"; }
+.fa-compress:before { content: "\f066"; }
+.fa-expand-arrows-alt:before { content: "\f31e"; }
+.fa-compress-arrows-alt:before { content: "\f422"; }
+.fa-external-link-alt:before { content: "\f35d"; }
+.fa-external-link-square-alt:before { content: "\f360"; }
+.fa-sign-in-alt:before { content: "\f2f6"; }
+.fa-sign-out-alt:before { content: "\f2f5"; }
+.fa-key:before { content: "\f084"; }
+.fa-unlock-alt:before { content: "\f13e"; }
+.fa-lock:before { content: "\f023"; }
+.fa-unlock:before { content: "\f09c"; }
+.fa-fingerprint:before { content: "\f577"; }
+.fa-eye:before { content: "\f06e"; }
+.fa-eye-slash:before { content: "\f070"; }
+.fa-low-vision:before { content: "\f2a8"; }
+.fa-blind:before { content: "\f29d"; }
+.fa-assistive-listening-systems:before { content: "\f2a2"; }
+.fa-deaf:before { content: "\f2a4"; }
+.fa-sign-language:before { content: "\f2a7"; }
+.fa-braille:before { content: "\f2a1"; }
+.fa-wheelchair:before { content: "\f193"; }
+.fa-question:before { content: "\f128"; }
+.fa-info:before { content: "\f129"; }
+.fa-exclamation:before { content: "\f12a"; }
+.fa-exclamation-triangle:before { content: "\f071"; }
+.fa-exclamation-circle:before { content: "\f06a"; }
+.fa-question-circle:before { content: "\f059"; }
+.fa-info-circle:before { content: "\f05a"; }
+.fa-ban:before { content: "\f05e"; }
+.fa-times-circle:before { content: "\f057"; }
+.fa-check-circle:before { content: "\f058"; }
+.fa-dot-circle:before { content: "\f192"; }
+.fa-minus-circle:before { content: "\f056"; }
+.fa-plus-circle:before { content: "\f055"; }
+.fa-circle:before { content: "\f111"; }
+.fa-circle-notch:before { content: "\f1ce"; }
+.fa-spinner:before { content: "\f110"; }
+.fa-cog:before { content: "\f013"; }
+.fa-cogs:before { content: "\f085"; }
+.fa-gear:before { content: "\f013"; }
+.fa-gears:before { content: "\f085"; }

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Warranty Repairs{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Warranty Repairs Management</h2>
+                <div class="text-muted">
+                    <small>Separate warranty system - doesn't affect original revenue</small>
+                </div>
+            </div>
+
+            <!-- Filter Form -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form method="GET" class="row g-3">
+                        <div class="col-md-4">
+                            <label for="status" class="form-label">Filter by Status</label>
+                            <select name="status" id="status" class="form-select">
+                                <option value="">All Statuses</option>
+                                {% for status in statuses %}
+                                <option value="{{ status }}" {% if status == current_status %}selected{% endif %}>{{ status }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary">Filter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Warranty Repairs Table -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Warranty ID</th>
+                                    <th>Original Battery</th>
+                                    <th>Customer</th>
+                                    <th>Battery Details</th>
+                                    <th>Status</th>
+                                    <th>Warranty Status</th>
+                                    <th>Service Price</th>
+                                    <th>Reason</th>
+                                    <th>Inward Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for warranty in warranty_repairs.items %}
+                                <tr>
+                                    <td><strong>{{ warranty.warranty_repair_id }}</strong></td>
+                                    <td>{{ warranty.original_battery.battery_id }}</td>
+                                    <td>
+                                        {{ warranty.customer.name }}<br>
+                                        <small class="text-muted">{{ warranty.customer.mobile }}</small>
+                                    </td>
+                                    <td>
+                                        {{ warranty.battery_type }}<br>
+                                        <small class="text-muted">{{ warranty.voltage }} / {{ warranty.capacity }}</small>
+                                    </td>
+                                    <td>
+                                        {% if warranty.status == 'Received' %}
+                                            <span class="badge bg-info">{{ warranty.status }}</span>
+                                        {% elif warranty.status == 'Pending' %}
+                                            <span class="badge bg-warning">{{ warranty.status }}</span>
+                                        {% elif warranty.status == 'Ready' %}
+                                            <span class="badge bg-success">{{ warranty.status }}</span>
+                                        {% elif warranty.status == 'Delivered' %}
+                                            <span class="badge bg-primary">{{ warranty.status }}</span>
+                                        {% elif warranty.status == 'Returned' %}
+                                            <span class="badge bg-secondary">{{ warranty.status }}</span>
+                                        {% else %}
+                                            <span class="badge bg-dark">{{ warranty.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if warranty.warranty_status == 'UNDER_WARRANTY' %}
+                                            <span class="badge bg-success">Under Warranty</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Out of Warranty</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if warranty.service_price > 0 %}
+                                            ₹{{ "%.2f"|format(warranty.service_price) }}
+                                        {% else %}
+                                            <span class="text-success">FREE</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <small>{{ warranty.warranty_reason[:50] }}{% if warranty.warranty_reason|length > 50 %}...{% endif %}</small>
+                                    </td>
+                                    <td>{{ warranty.inward_date.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        {% if warranty.status == 'Ready' %}
+                                        <!-- Bill button for Ready status -->
+                                        <a href="{{ url_for('main.warranty_bill', warranty_repair_id=warranty.id) }}" class="btn btn-sm btn-success me-1">
+                                            <i class="fas fa-receipt me-1"></i>Bill
+                                        </a>
+                                        {% elif warranty.status == 'Delivered' %}
+                                        <!-- View bill for delivered -->
+                                        <a href="{{ url_for('main.warranty_bill', warranty_repair_id=warranty.id) }}" class="btn btn-sm btn-outline-success me-1">
+                                            <i class="fas fa-receipt me-1"></i>View Bill
+                                        </a>
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check-circle me-1"></i>Delivered
+                                        </span>
+                                        {% else %}
+                                        <!-- Status indicator for other statuses -->
+                                        <span class="text-muted">
+                                            <i class="fas fa-clock me-1"></i>{{ warranty.status }}
+                                        </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="10" class="text-center text-muted">No warranty repairs found.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    {% if warranty_repairs.pages > 1 %}
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            {% if warranty_repairs.has_prev %}
+                            <li class="page-item">
+                                <a class="page-link" href="{{ url_for('main.warranty_repairs', page=warranty_repairs.prev_num, status=current_status) }}">Previous</a>
+                            </li>
+                            {% endif %}
+                            
+                            {% for page_num in warranty_repairs.iter_pages() %}
+                                {% if page_num %}
+                                    {% if page_num != warranty_repairs.page %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ url_for('main.warranty_repairs', page=page_num, status=current_status) }}">{{ page_num }}</a>
+                                    </li>
+                                    {% else %}
+                                    <li class="page-item active">
+                                        <span class="page-link">{{ page_num }}</span>
+                                    </li>
+                                    {% endif %}
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">…</span>
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if warranty_repairs.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="{{ url_for('main.warranty_repairs', page=warranty_repairs.next_num, status=current_status) }}">Next</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

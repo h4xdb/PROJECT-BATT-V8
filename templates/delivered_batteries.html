@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Delivered Batteries - Battery Repair ERP{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-truck me-2"></i>Delivered Batteries</h2>
+    <span class="badge bg-info">{{ batteries|length }} Total</span>
+</div>
+
+{% if batteries %}
+<div class="card">
+    <div class="card-header">
+        <h5><i class="fas fa-list me-2"></i>All Delivered & Returned Batteries</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Battery ID</th>
+                        <th>Customer</th>
+                        <th>Battery Details</th>
+                        <th>Status</th>
+                        <th>Inward Date</th>
+                        <th>Price</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for battery in batteries %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('main.battery_details', battery_id=battery.id) }}" class="text-decoration-none">
+                                <strong>{{ battery.battery_id }}</strong>
+                            </a>
+                        </td>
+                        <td>
+                            {{ battery.customer.name }}<br>
+                            <small class="text-muted">{{ battery.customer.mobile }}</small>
+                        </td>
+                        <td>
+                            {{ battery.battery_type }}<br>
+                            <small class="text-muted">{{ battery.voltage }} / {{ battery.capacity }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ 'primary' if battery.status == 'Delivered' else 'info' if battery.status == 'Returned' else 'secondary' }}">
+                                {{ battery.status }}
+                            </span>
+                            {% if battery.warranty_start_date %}
+                            <br><small class="text-muted">
+                                <i class="fas fa-shield-alt"></i> 
+                                {% if battery.is_under_warranty() %}
+                                    <span class="text-success">Under Warranty</span>
+                                {% else %}
+                                    <span class="text-warning">Warranty Expired</span>
+                                {% endif %}
+                            </small>
+                            {% endif %}
+                        </td>
+                        <td>{{ battery.inward_date.strftime('%d/%m/%Y') }}</td>
+                        <td>
+                            {% if battery.service_price > 0 or battery.pickup_charge > 0 %}
+                                <div>
+                                    {% if battery.service_price > 0 %}
+                                        <div>Service: ₹{{ "%.2f"|format(battery.service_price) }}</div>
+                                    {% endif %}
+                                    {% if battery.pickup_charge > 0 %}
+                                        <div><small class="text-muted">Pickup: ₹{{ "%.2f"|format(battery.pickup_charge) }}</small></div>
+                                    {% endif %}
+                                    <div><strong>Total: ₹{{ "%.2f"|format(battery.service_price + battery.pickup_charge) }}</strong></div>
+                                </div>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% set note_count = battery.staff_notes|length %}
+                            {% if note_count > 0 %}
+                                <span class="badge bg-secondary">{{ note_count }} notes</span>
+                            {% else %}
+                                <span class="text-muted">No notes</span>
+                            {% endif %}
+                            
+                            <!-- Quick Add Note Button -->
+                            {% if current_user.role in ['shop_staff', 'admin'] %}
+                            <button type="button" class="btn btn-sm btn-outline-primary ms-2 note-btn" 
+                                    data-battery-id="{{ battery.id }}" 
+                                    data-battery-name="{{ battery.battery_id }}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{{ url_for('main.receipt', battery_id=battery.id) }}" 
+                                   class="btn btn-outline-primary" title="View Receipt">
+                                    <i class="fas fa-receipt"></i>
+                                </a>
+                                <!-- Show bill button for all delivered batteries -->
+                                <a href="{{ url_for('main.bill', battery_id=battery.id) }}" 
+                                   class="btn btn-outline-success" title="View Bill">
+                                    <i class="fas fa-file-invoice"></i>
+                                </a>
+                                <a href="{{ url_for('main.battery_details', battery_id=battery.id) }}" 
+                                   class="btn btn-outline-info" title="View Details">
+                                    <i class="fas fa-info-circle"></i>
+                                </a>
+                                {% if current_user.role in ['shop_staff', 'admin'] %}
+                                <!-- Only show warranty button if warranty is enabled -->
+                                {% if SystemSettings.get_setting('warranty_enabled', 'true').lower() == 'true' %}
+                                <button type="button" class="btn btn-outline-warning warranty-btn" 
+                                        data-battery-id="{{ battery.id }}" 
+                                        data-battery-name="{{ battery.battery_id }}" 
+                                        title="Warranty Return{% if battery.is_under_warranty() %} (Under Warranty){% else %} (Out of Warranty){% endif %}">
+                                    <i class="fas fa-undo"></i>
+                                </button>
+                                {% endif %}
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fas fa-truck fa-3x text-muted mb-3"></i>
+    <h4 class="text-muted">No Delivered Batteries</h4>
+    <p class="text-muted">No batteries have been delivered or returned yet.</p>
+</div>
+{% endif %}
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">
+        <i class="fas fa-home me-1"></i>Back to Dashboard
+    </a>
+</div>
+
+<!-- Centralized Modals -->
+{% if current_user.role in ['shop_staff', 'admin'] %}
+<!-- Note Modal -->
+<div class="modal fade" id="noteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Note - <span id="noteBatteryName"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="noteForm" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Note</label>
+                        <textarea name="note" class="form-control" rows="3" placeholder="Enter note..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Warranty Modal -->
+<div class="modal fade" id="warrantyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Warranty Return - <span id="warrantyBatteryName"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="warrantyForm" method="POST">
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        This will reopen the battery for warranty repair work.
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Technician will determine:</strong> Whether the issue is covered under warranty terms (free repair) or requires charges (outside warranty terms).
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Warranty Issue</label>
+                        <textarea name="warranty_reason" class="form-control" rows="3" placeholder="Describe the warranty issue..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning">Reopen for Warranty</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if current_user.role in ['shop_staff', 'admin'] %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Note button handlers
+    const noteButtons = document.querySelectorAll('.note-btn');
+    const noteModal = document.getElementById('noteModal');
+    const noteForm = document.getElementById('noteForm');
+    const noteBatteryName = document.getElementById('noteBatteryName');
+    
+    if (noteButtons && noteModal) {
+        noteButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const batteryId = this.dataset.batteryId;
+                const batteryName = this.dataset.batteryName;
+                
+                noteBatteryName.textContent = batteryName;
+                noteForm.action = `/add_quick_note/${batteryId}`;
+                
+                // Clear previous form data
+                const textarea = noteForm.querySelector('textarea[name="note"]');
+                if (textarea) textarea.value = '';
+                
+                // Show modal
+                const bsModal = new bootstrap.Modal(noteModal);
+                bsModal.show();
+            });
+        });
+    }
+    
+    // Warranty button handlers
+    const warrantyButtons = document.querySelectorAll('.warranty-btn');
+    const warrantyModal = document.getElementById('warrantyModal');
+    const warrantyForm = document.getElementById('warrantyForm');
+    const warrantyBatteryName = document.getElementById('warrantyBatteryName');
+    
+    if (warrantyButtons && warrantyModal) {
+        warrantyButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const batteryId = this.dataset.batteryId;
+                const batteryName = this.dataset.batteryName;
+                
+                warrantyBatteryName.textContent = batteryName;
+                warrantyForm.action = `/battery/${batteryId}/reopen_for_warranty`;
+                
+                // Clear previous form data
+                const textarea = warrantyForm.querySelector('textarea[name="warranty_reason"]');
+                if (textarea) textarea.value = '';
+                
+                // Show modal without flickering
+                const bsModal = new bootstrap.Modal(warrantyModal, {
+                    backdrop: true,
+                    keyboard: true,
+                    focus: true
+                });
+                bsModal.show();
+            });
+        });
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

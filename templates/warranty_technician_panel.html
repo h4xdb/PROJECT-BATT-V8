@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}Warranty Technician Panel{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Warranty Technician Panel</h2>
+                <div class="text-muted">
+                    <small>Manage warranty repairs separately from main system</small>
+                </div>
+            </div>
+
+            <!-- Pending Warranty Repairs -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Pending Warranty Repairs ({{ pending_warranty_repairs|length }})</h5>
+                </div>
+                <div class="card-body">
+                    {% if pending_warranty_repairs %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Warranty ID</th>
+                                    <th>Original Battery</th>
+                                    <th>Customer</th>
+                                    <th>Battery Details</th>
+                                    <th>Warranty Status</th>
+                                    <th>Reason</th>
+                                    <th>Inward Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for warranty in pending_warranty_repairs %}
+                                <tr>
+                                    <td><strong>{{ warranty.warranty_repair_id }}</strong></td>
+                                    <td>{{ warranty.original_battery.battery_id }}</td>
+                                    <td>
+                                        {{ warranty.customer.name }}<br>
+                                        <small class="text-muted">{{ warranty.customer.mobile }}</small>
+                                    </td>
+                                    <td>
+                                        {{ warranty.battery_type }}<br>
+                                        <small class="text-muted">{{ warranty.voltage }} / {{ warranty.capacity }}</small>
+                                    </td>
+                                    <td>
+                                        {% if warranty.warranty_status == 'UNDER_WARRANTY' %}
+                                            <span class="badge bg-success">Under Warranty</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Out of Warranty</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <small>{{ warranty.warranty_reason[:30] }}{% if warranty.warranty_reason|length > 30 %}...{% endif %}</small>
+                                    </td>
+                                    <td>{{ warranty.inward_date.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-primary warranty-update-btn" 
+                                                data-warranty-id="{{ warranty.id }}"
+                                                data-warranty-repair-id="{{ warranty.warranty_repair_id }}"
+                                                data-warranty-status="{{ warranty.warranty_status }}"
+                                                data-bs-toggle="modal" data-bs-target="#warrantyStatusModal">
+                                            Update Status
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-4">
+                        <h5>No pending warranty repairs</h5>
+                        <p>All warranty repairs are up to date.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Single Status Update Modal for all warranty repairs -->
+<div class="modal fade" id="warrantyStatusModal" tabindex="-1" aria-labelledby="warrantyStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('main.update_warranty_status') }}">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="warrantyStatusModalLabel">Update Warranty Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="warranty_repair_id" id="modal_warranty_id">
+                    
+                    <div class="mb-3">
+                        <label for="modal_status" class="form-label">New Status</label>
+                        <select name="status" id="modal_status" class="form-select" required>
+                            <option value="">Select Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Ready">Ready</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="modal_comments" class="form-label">Comments</label>
+                        <textarea name="comments" id="modal_comments" class="form-control" rows="3" placeholder="Add comments about the repair work..."></textarea>
+                    </div>
+
+                    <div class="mb-3" id="warranty_decision_section" style="display: none;">
+                        <label class="form-label">Warranty Decision</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="warranty_applicable" value="yes" id="modal_warranty_yes">
+                            <label class="form-check-label text-success" for="modal_warranty_yes">
+                                <strong>✓ Approve Free Warranty Repair</strong>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="warranty_applicable" value="no" id="modal_warranty_no">
+                            <label class="form-check-label text-danger" for="modal_warranty_no">
+                                <strong>✗ Charge for Repair (warranty not applicable)</strong>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="modal_service_price" class="form-label">Service Price (₹)</label>
+                        <input type="number" name="service_price" id="modal_service_price" class="form-control" step="0.01" min="0" value="0">
+                        <small class="form-text text-muted">Leave 0 for free warranty repair</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Handle warranty update button clicks
+document.addEventListener('DOMContentLoaded', function() {
+    const warrantyButtons = document.querySelectorAll('.warranty-update-btn');
+    const modal = document.getElementById('warrantyStatusModal');
+    const modalTitle = document.getElementById('warrantyStatusModalLabel');
+    const warrantyIdInput = document.getElementById('modal_warranty_id');
+    const warrantyDecisionSection = document.getElementById('warranty_decision_section');
+    
+    warrantyButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const warrantyId = this.getAttribute('data-warranty-id');
+            const warrantyRepairId = this.getAttribute('data-warranty-repair-id');
+            const warrantyStatus = this.getAttribute('data-warranty-status');
+            
+            // Update modal title and hidden input
+            modalTitle.textContent = 'Update Warranty Status - ' + warrantyRepairId;
+            warrantyIdInput.value = warrantyId;
+            
+            // Show/hide warranty decision section based on warranty status
+            if (warrantyStatus === 'UNDER_WARRANTY') {
+                warrantyDecisionSection.style.display = 'block';
+            } else {
+                warrantyDecisionSection.style.display = 'none';
+            }
+            
+            // Reset form fields
+            document.getElementById('modal_status').value = '';
+            document.getElementById('modal_comments').value = '';
+            document.getElementById('modal_service_price').value = '0';
+            document.querySelectorAll('input[name="warranty_applicable"]').forEach(function(radio) {
+                radio.checked = false;
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

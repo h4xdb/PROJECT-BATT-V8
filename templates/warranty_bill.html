@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Warranty Bill - {{ warranty_repair.warranty_repair_id }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body" id="printableArea">
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">BATTERY REPAIR SHOP</h2>
+                        <p class="mb-1">Professional Battery Service & Repair</p>
+                        <p class="mb-0">Phone: +91 XXXXXXXXXX | Email: info@batteryrepair.com</p>
+                        <hr>
+                    </div>
+
+                    <!-- Bill Info -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5 class="fw-bold text-primary">WARRANTY SERVICE BILL</h5>
+                            <p class="mb-1"><strong>Warranty ID:</strong> {{ warranty_repair.warranty_repair_id }}</p>
+                            <p class="mb-1"><strong>Original Battery:</strong> {{ warranty_repair.original_battery.battery_id }}</p>
+                            <p class="mb-1"><strong>Date:</strong> {{ warranty_repair.inward_date.strftime('%d/%m/%Y') }}</p>
+                            {% if warranty_repair.delivery_date %}
+                            <p class="mb-1"><strong>Delivery Date:</strong> {{ warranty_repair.delivery_date.strftime('%d/%m/%Y') }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <h6 class="fw-bold">Customer Details</h6>
+                            <p class="mb-1">{{ warranty_repair.customer.name }}</p>
+                            <p class="mb-1">{{ warranty_repair.customer.mobile }}</p>
+                            {% if warranty_repair.customer.address %}
+                            <p class="mb-1">{{ warranty_repair.customer.address }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Warranty Status Alert -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            {% if warranty_repair.warranty_status == 'UNDER_WARRANTY' %}
+                                {% if warranty_repair.technician_decision == 'APPROVED_FREE' %}
+                                <div class="alert alert-success text-center">
+                                    <i class="fas fa-shield-alt me-2"></i>
+                                    <strong>WARRANTY SERVICE - FREE OF CHARGE</strong><br>
+                                    <small>This repair is covered under warranty terms and conditions</small>
+                                </div>
+                                {% else %}
+                                <div class="alert alert-warning text-center">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>WARRANTY SERVICE - CHARGEABLE</strong><br>
+                                    <small>Technician determined this repair is not covered under warranty terms</small>
+                                </div>
+                                {% endif %}
+                            {% else %}
+                            <div class="alert alert-info text-center">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>OUT OF WARRANTY SERVICE</strong><br>
+                                <small>This battery is beyond the warranty period</small>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Battery Details -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold">Battery Information</h6>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td><strong>Battery Type:</strong></td>
+                                    <td>{{ warranty_repair.battery_type }}</td>
+                                    <td><strong>Voltage:</strong></td>
+                                    <td>{{ warranty_repair.voltage }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Capacity:</strong></td>
+                                    <td>{{ warranty_repair.capacity }}</td>
+                                    <td><strong>Brand:</strong></td>
+                                    <td>{{ warranty_repair.brand or 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Warranty Reason:</strong></td>
+                                    <td colspan="3">{{ warranty_repair.warranty_reason }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Service Details -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold">Service Details</h6>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Service Description</th>
+                                        <th class="text-end">Amount (₹)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            Warranty Repair Service
+                                            {% if warranty_repair.technician_decision == 'APPROVED_FREE' %}
+                                                <br><small class="text-success"><i class="fas fa-check-circle"></i> Covered under warranty</small>
+                                            {% elif warranty_repair.technician_decision == 'CHARGED' %}
+                                                <br><small class="text-warning"><i class="fas fa-exclamation-triangle"></i> Not covered under warranty terms</small>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end">
+                                            {% if warranty_repair.service_price > 0 %}
+                                                ₹{{ "%.2f"|format(warranty_repair.service_price) }}
+                                            {% else %}
+                                                <span class="text-success fw-bold">FREE</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% if warranty_repair.is_pickup %}
+                                    <tr>
+                                        <td>Pickup Charge</td>
+                                        <td class="text-end">₹{{ "%.2f"|format(warranty_repair.pickup_charge or 0) }}</td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="table-active">
+                                        <th>Total Amount</th>
+                                        <th class="text-end">
+                                            {% set total = (warranty_repair.service_price or 0) + (warranty_repair.pickup_charge or 0) %}
+                                            {% if total > 0 %}
+                                                ₹{{ "%.2f"|format(total) }}
+                                            {% else %}
+                                                <span class="text-success fw-bold">FREE WARRANTY SERVICE</span>
+                                            {% endif %}
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="fw-bold">Terms & Conditions</h6>
+                            <ul style="font-size: 0.9em;" class="text-muted">
+                                <li>All warranty repairs are subject to technical inspection and warranty terms</li>
+                                <li>Free warranty service applies only when the issue is covered under warranty terms</li>
+                                <li>Customer damage, misuse, or normal wear & tear may not be covered under warranty</li>
+                                <li>Original purchase receipt and warranty conditions apply</li>
+                                <li>Thank you for choosing our battery repair service</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="text-center mt-4">
+                        <p class="mb-1"><strong>Thank you for your business!</strong></p>
+                        <p style="font-size: 0.9em;" class="text-muted">For any queries, please contact us during business hours</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card-footer text-center">
+                    <button onclick="printBill()" class="btn btn-success me-2">
+                        <i class="fas fa-print me-1"></i>Print Bill
+                    </button>
+                    {% if warranty_repair.status == 'Ready' %}
+                    <form method="POST" action="{{ url_for('main.deliver_warranty_repair', warranty_repair_id=warranty_repair.id) }}" class="d-inline">
+                        <button type="submit" class="btn btn-primary me-2">
+                            <i class="fas fa-check-circle me-1"></i>Mark as Delivered
+                        </button>
+                    </form>
+                    {% endif %}
+                    <a href="{{ url_for('main.warranty_repairs') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Warranty Repairs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function printBill() {
+    var printContents = document.getElementById('printableArea').innerHTML;
+    var originalContents = document.body.innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+    location.reload();
+}
+</script>
+
+<style>
+@media print {
+    .card-footer, .btn, nav, .breadcrumb {
+        display: none !important;
+    }
+    
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    .alert {
+        border: 2px solid #000 !important;
+        background: #f8f9fa !important;
+    }
+}
+</style>
+{% endblock %}

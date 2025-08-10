@@ -1,0 +1,442 @@
+postgres | 2025-08-10 11:51:50.608 | 
+postgres | 2025-08-10 11:51:50.609 | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres | 2025-08-10 11:51:50.609 | 
+postgres | 2025-08-10 11:51:50.697 | 2025-08-10 06:21:50.695 UTC [1] LOG:  starting PostgreSQL 15.13 (Debian 15.13-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+postgres | 2025-08-10 11:51:50.697 | 2025-08-10 06:21:50.696 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres | 2025-08-10 11:51:50.697 | 2025-08-10 06:21:50.696 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres | 2025-08-10 11:51:50.709 | 2025-08-10 06:21:50.708 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres | 2025-08-10 11:51:50.730 | 2025-08-10 06:21:50.729 UTC [30] LOG:  database system was shut down at 2025-08-10 06:20:24 UTC
+postgres | 2025-08-10 11:51:50.751 | 2025-08-10 06:21:50.751 UTC [1] LOG:  database system is ready to accept connections
+web      | 2025-08-10 11:52:21.707 | [2025-08-10 06:22:21 +0000] [1] [INFO] Starting gunicorn 23.0.0
+web      | 2025-08-10 11:52:21.708 | [2025-08-10 06:22:21 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+web      | 2025-08-10 11:52:21.708 | [2025-08-10 06:22:21 +0000] [1] [INFO] Using worker: sync
+web      | 2025-08-10 11:52:21.714 | [2025-08-10 06:22:21 +0000] [6] [INFO] Booting worker with pid: 6
+web      | 2025-08-10 11:52:21.765 | [2025-08-10 06:22:21 +0000] [7] [INFO] Booting worker with pid: 7
+web      | 2025-08-10 11:52:22.628 | INFO:email_service:Backup email disabled, no schedule set
+web      | 2025-08-10 11:52:22.628 | INFO:email_service:Backup scheduler thread started
+web      | 2025-08-10 11:52:22.629 | INFO:email_service:Backup scheduler started
+web      | 2025-08-10 11:52:22.643 | INFO:email_service:Backup email disabled, no schedule set
+web      | 2025-08-10 11:52:22.644 | INFO:email_service:Backup scheduler thread started
+web      | 2025-08-10 11:52:22.644 | INFO:email_service:Backup scheduler started
+postgres | 2025-08-10 11:52:37.660 | 2025-08-10 06:22:37.659 UTC [43] ERROR:  column battery.warranty_start_date does not exist at character 490
+postgres | 2025-08-10 11:52:37.660 | 2025-08-10 06:22:37.659 UTC [43] STATEMENT:  SELECT count(*) AS count_1 
+postgres | 2025-08-10 11:52:37.660 | 	FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+postgres | 2025-08-10 11:52:37.660 | 	FROM battery) AS anon_1
+web      | 2025-08-10 11:52:37.668 | ERROR:app:Exception on /dashboard [GET]
+web      | 2025-08-10 11:52:37.668 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:37.668 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:37.668 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:37.668 | psycopg2.errors.UndefinedColumn: column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:37.668 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:37.668 |                                                              ^
+web      | 2025-08-10 11:52:37.668 | 
+web      | 2025-08-10 11:52:37.668 | 
+web      | 2025-08-10 11:52:37.668 | The above exception was the direct cause of the following exception:
+web      | 2025-08-10 11:52:37.668 | 
+web      | 2025-08-10 11:52:37.668 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 1511, in wsgi_app
+web      | 2025-08-10 11:52:37.668 |     response = self.full_dispatch_request()
+web      | 2025-08-10 11:52:37.668 |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 919, in full_dispatch_request
+web      | 2025-08-10 11:52:37.668 |     rv = self.handle_user_exception(e)
+web      | 2025-08-10 11:52:37.668 |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+web      | 2025-08-10 11:52:37.668 |     rv = self.dispatch_request()
+web      | 2025-08-10 11:52:37.668 |          ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+web      | 2025-08-10 11:52:37.668 |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+web      | 2025-08-10 11:52:37.668 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/flask_login/utils.py", line 290, in decorated_view
+web      | 2025-08-10 11:52:37.668 |     return current_app.ensure_sync(func)(*args, **kwargs)
+web      | 2025-08-10 11:52:37.668 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/app/routes.py", line 149, in dashboard
+web      | 2025-08-10 11:52:37.668 |     total_batteries = Battery.query.count()
+web      | 2025-08-10 11:52:37.668 |                       ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 3146, in count
+web      | 2025-08-10 11:52:37.668 |     self._legacy_from_self(col).enable_eagerloads(False).scalar()
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2835, in scalar
+web      | 2025-08-10 11:52:37.668 |     ret = self.one()
+web      | 2025-08-10 11:52:37.668 |           ^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2808, in one
+web      | 2025-08-10 11:52:37.668 |     return self._iter().one()  # type: ignore
+web      | 2025-08-10 11:52:37.668 |            ^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2857, in _iter
+web      | 2025-08-10 11:52:37.668 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+web      | 2025-08-10 11:52:37.668 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+web      | 2025-08-10 11:52:37.668 |     return self._execute_internal(
+web      | 2025-08-10 11:52:37.668 |            ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+web      | 2025-08-10 11:52:37.668 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+web      | 2025-08-10 11:52:37.668 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+web      | 2025-08-10 11:52:37.668 |     result = conn.execute(
+web      | 2025-08-10 11:52:37.668 |              ^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1413, in execute
+web      | 2025-08-10 11:52:37.668 |     return meth(
+web      | 2025-08-10 11:52:37.668 |            ^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+web      | 2025-08-10 11:52:37.668 |     return connection._execute_clauseelement(
+web      | 2025-08-10 11:52:37.668 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+web      | 2025-08-10 11:52:37.668 |     ret = self._execute_context(
+web      | 2025-08-10 11:52:37.668 |           ^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1840, in _execute_context
+web      | 2025-08-10 11:52:37.668 |     return self._exec_single_context(
+web      | 2025-08-10 11:52:37.668 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1980, in _exec_single_context
+web      | 2025-08-10 11:52:37.668 |     self._handle_dbapi_exception(
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2349, in _handle_dbapi_exception
+web      | 2025-08-10 11:52:37.668 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:37.668 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:37.668 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:37.668 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:37.668 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:37.668 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:37.668 |                                                              ^
+web      | 2025-08-10 11:52:37.668 | 
+web      | 2025-08-10 11:52:37.668 | [SQL: SELECT count(*) AS count_1 
+web      | 2025-08-10 11:52:37.668 | FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+web      | 2025-08-10 11:52:37.668 | FROM battery) AS anon_1]
+web      | 2025-08-10 11:52:37.668 | (Background on this error at: https://sqlalche.me/e/20/f405)
+postgres | 2025-08-10 11:52:38.366 | 2025-08-10 06:22:38.366 UTC [42] ERROR:  column battery.warranty_start_date does not exist at character 490
+postgres | 2025-08-10 11:52:38.366 | 2025-08-10 06:22:38.366 UTC [42] STATEMENT:  SELECT count(*) AS count_1 
+postgres | 2025-08-10 11:52:38.366 | 	FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+postgres | 2025-08-10 11:52:38.366 | 	FROM battery) AS anon_1
+web      | 2025-08-10 11:52:38.381 | ERROR:app:Exception on /dashboard [GET]
+web      | 2025-08-10 11:52:38.381 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:38.381 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:38.381 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:38.381 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:38.381 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:38.381 | psycopg2.errors.UndefinedColumn: column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:38.381 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:38.381 |                                                              ^
+web      | 2025-08-10 11:52:38.381 | 
+web      | 2025-08-10 11:52:38.381 | 
+web      | 2025-08-10 11:52:38.381 | The above exception was the direct cause of the following exception:
+web      | 2025-08-10 11:52:38.381 | 
+web      | 2025-08-10 11:52:38.381 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:38.381 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 1511, in wsgi_app
+web      | 2025-08-10 11:52:38.381 |     response = self.full_dispatch_request()
+web      | 2025-08-10 11:52:38.381 |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.381 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 919, in full_dispatch_request
+web      | 2025-08-10 11:52:38.381 |     rv = self.handle_user_exception(e)
+web      | 2025-08-10 11:52:38.381 |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.381 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+web      | 2025-08-10 11:52:38.381 |     rv = self.dispatch_request()
+web      | 2025-08-10 11:52:38.381 |          ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.381 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+web      | 2025-08-10 11:52:38.381 |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+web      | 2025-08-10 11:52:38.381 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/flask_login/utils.py", line 290, in decorated_view
+web      | 2025-08-10 11:52:38.382 |     return current_app.ensure_sync(func)(*args, **kwargs)
+web      | 2025-08-10 11:52:38.382 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/app/routes.py", line 149, in dashboard
+web      | 2025-08-10 11:52:38.382 |     total_batteries = Battery.query.count()
+web      | 2025-08-10 11:52:38.382 |                       ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 3146, in count
+web      | 2025-08-10 11:52:38.382 |     self._legacy_from_self(col).enable_eagerloads(False).scalar()
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2835, in scalar
+web      | 2025-08-10 11:52:38.382 |     ret = self.one()
+web      | 2025-08-10 11:52:38.382 |           ^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2808, in one
+web      | 2025-08-10 11:52:38.382 |     return self._iter().one()  # type: ignore
+web      | 2025-08-10 11:52:38.382 |            ^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2857, in _iter
+web      | 2025-08-10 11:52:38.382 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+web      | 2025-08-10 11:52:38.382 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+web      | 2025-08-10 11:52:38.382 |     return self._execute_internal(
+web      | 2025-08-10 11:52:38.382 |            ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+web      | 2025-08-10 11:52:38.382 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+web      | 2025-08-10 11:52:38.382 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+web      | 2025-08-10 11:52:38.382 |     result = conn.execute(
+web      | 2025-08-10 11:52:38.382 |              ^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1413, in execute
+web      | 2025-08-10 11:52:38.382 |     return meth(
+web      | 2025-08-10 11:52:38.382 |            ^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+web      | 2025-08-10 11:52:38.382 |     return connection._execute_clauseelement(
+web      | 2025-08-10 11:52:38.382 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+web      | 2025-08-10 11:52:38.382 |     ret = self._execute_context(
+web      | 2025-08-10 11:52:38.382 |           ^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1840, in _execute_context
+web      | 2025-08-10 11:52:38.382 |     return self._exec_single_context(
+web      | 2025-08-10 11:52:38.382 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1980, in _exec_single_context
+web      | 2025-08-10 11:52:38.382 |     self._handle_dbapi_exception(
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2349, in _handle_dbapi_exception
+web      | 2025-08-10 11:52:38.382 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:38.382 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:38.382 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:38.382 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:38.382 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:38.382 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:38.382 |                                                              ^
+web      | 2025-08-10 11:52:38.382 | 
+web      | 2025-08-10 11:52:38.382 | [SQL: SELECT count(*) AS count_1 
+web      | 2025-08-10 11:52:38.382 | FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+web      | 2025-08-10 11:52:38.382 | FROM battery) AS anon_1]
+web      | 2025-08-10 11:52:38.382 | (Background on this error at: https://sqlalche.me/e/20/f405)
+postgres | 2025-08-10 11:52:38.505 | 2025-08-10 06:22:38.504 UTC [43] ERROR:  column battery.warranty_start_date does not exist at character 490
+postgres | 2025-08-10 11:52:38.505 | 2025-08-10 06:22:38.504 UTC [43] STATEMENT:  SELECT count(*) AS count_1 
+postgres | 2025-08-10 11:52:38.505 | 	FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+postgres | 2025-08-10 11:52:38.505 | 	FROM battery) AS anon_1
+web      | 2025-08-10 11:52:38.509 | ERROR:app:Exception on /dashboard [GET]
+web      | 2025-08-10 11:52:38.509 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:38.509 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:38.509 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:38.509 | psycopg2.errors.UndefinedColumn: column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:38.509 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:38.509 |                                                              ^
+web      | 2025-08-10 11:52:38.509 | 
+web      | 2025-08-10 11:52:38.509 | 
+web      | 2025-08-10 11:52:38.509 | The above exception was the direct cause of the following exception:
+web      | 2025-08-10 11:52:38.509 | 
+web      | 2025-08-10 11:52:38.509 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 1511, in wsgi_app
+web      | 2025-08-10 11:52:38.509 |     response = self.full_dispatch_request()
+web      | 2025-08-10 11:52:38.509 |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 919, in full_dispatch_request
+web      | 2025-08-10 11:52:38.509 |     rv = self.handle_user_exception(e)
+web      | 2025-08-10 11:52:38.509 |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+web      | 2025-08-10 11:52:38.509 |     rv = self.dispatch_request()
+web      | 2025-08-10 11:52:38.509 |          ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+web      | 2025-08-10 11:52:38.509 |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+web      | 2025-08-10 11:52:38.509 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/flask_login/utils.py", line 290, in decorated_view
+web      | 2025-08-10 11:52:38.509 |     return current_app.ensure_sync(func)(*args, **kwargs)
+web      | 2025-08-10 11:52:38.509 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/app/routes.py", line 149, in dashboard
+web      | 2025-08-10 11:52:38.509 |     total_batteries = Battery.query.count()
+web      | 2025-08-10 11:52:38.509 |                       ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 3146, in count
+web      | 2025-08-10 11:52:38.509 |     self._legacy_from_self(col).enable_eagerloads(False).scalar()
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2835, in scalar
+web      | 2025-08-10 11:52:38.509 |     ret = self.one()
+web      | 2025-08-10 11:52:38.509 |           ^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2808, in one
+web      | 2025-08-10 11:52:38.509 |     return self._iter().one()  # type: ignore
+web      | 2025-08-10 11:52:38.509 |            ^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2857, in _iter
+web      | 2025-08-10 11:52:38.509 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+web      | 2025-08-10 11:52:38.509 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+web      | 2025-08-10 11:52:38.509 |     return self._execute_internal(
+web      | 2025-08-10 11:52:38.509 |            ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+web      | 2025-08-10 11:52:38.509 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+web      | 2025-08-10 11:52:38.509 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+web      | 2025-08-10 11:52:38.509 |     result = conn.execute(
+web      | 2025-08-10 11:52:38.509 |              ^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1413, in execute
+web      | 2025-08-10 11:52:38.509 |     return meth(
+web      | 2025-08-10 11:52:38.509 |            ^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+web      | 2025-08-10 11:52:38.509 |     return connection._execute_clauseelement(
+web      | 2025-08-10 11:52:38.509 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+web      | 2025-08-10 11:52:38.509 |     ret = self._execute_context(
+web      | 2025-08-10 11:52:38.509 |           ^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1840, in _execute_context
+web      | 2025-08-10 11:52:38.509 |     return self._exec_single_context(
+web      | 2025-08-10 11:52:38.509 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.509 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1980, in _exec_single_context
+web      | 2025-08-10 11:52:38.509 |     self._handle_dbapi_exception(
+web      | 2025-08-10 11:52:38.510 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2349, in _handle_dbapi_exception
+web      | 2025-08-10 11:52:38.510 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+web      | 2025-08-10 11:52:38.510 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:38.510 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:38.510 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:38.510 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:38.510 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:38.510 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:38.510 |                                                              ^
+web      | 2025-08-10 11:52:38.510 | 
+web      | 2025-08-10 11:52:38.510 | [SQL: SELECT count(*) AS count_1 
+web      | 2025-08-10 11:52:38.510 | FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+web      | 2025-08-10 11:52:38.510 | FROM battery) AS anon_1]
+web      | 2025-08-10 11:52:38.510 | (Background on this error at: https://sqlalche.me/e/20/f405)
+postgres | 2025-08-10 11:52:38.674 | 2025-08-10 06:22:38.674 UTC [42] ERROR:  column battery.warranty_start_date does not exist at character 490
+postgres | 2025-08-10 11:52:38.674 | 2025-08-10 06:22:38.674 UTC [42] STATEMENT:  SELECT count(*) AS count_1 
+postgres | 2025-08-10 11:52:38.674 | 	FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+postgres | 2025-08-10 11:52:38.674 | 	FROM battery) AS anon_1
+web      | 2025-08-10 11:52:38.685 | ERROR:app:Exception on /dashboard [GET]
+web      | 2025-08-10 11:52:38.685 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:38.685 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:38.685 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:38.685 | psycopg2.errors.UndefinedColumn: column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:38.685 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:38.685 |                                                              ^
+web      | 2025-08-10 11:52:38.685 | 
+web      | 2025-08-10 11:52:38.685 | 
+web      | 2025-08-10 11:52:38.685 | The above exception was the direct cause of the following exception:
+web      | 2025-08-10 11:52:38.685 | 
+web      | 2025-08-10 11:52:38.685 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 1511, in wsgi_app
+web      | 2025-08-10 11:52:38.685 |     response = self.full_dispatch_request()
+web      | 2025-08-10 11:52:38.685 |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 919, in full_dispatch_request
+web      | 2025-08-10 11:52:38.685 |     rv = self.handle_user_exception(e)
+web      | 2025-08-10 11:52:38.685 |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+web      | 2025-08-10 11:52:38.685 |     rv = self.dispatch_request()
+web      | 2025-08-10 11:52:38.685 |          ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+web      | 2025-08-10 11:52:38.685 |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+web      | 2025-08-10 11:52:38.685 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/flask_login/utils.py", line 290, in decorated_view
+web      | 2025-08-10 11:52:38.685 |     return current_app.ensure_sync(func)(*args, **kwargs)
+web      | 2025-08-10 11:52:38.685 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/app/routes.py", line 149, in dashboard
+web      | 2025-08-10 11:52:38.685 |     total_batteries = Battery.query.count()
+web      | 2025-08-10 11:52:38.685 |                       ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 3146, in count
+web      | 2025-08-10 11:52:38.685 |     self._legacy_from_self(col).enable_eagerloads(False).scalar()
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2835, in scalar
+web      | 2025-08-10 11:52:38.685 |     ret = self.one()
+web      | 2025-08-10 11:52:38.685 |           ^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2808, in one
+web      | 2025-08-10 11:52:38.685 |     return self._iter().one()  # type: ignore
+web      | 2025-08-10 11:52:38.685 |            ^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2857, in _iter
+web      | 2025-08-10 11:52:38.685 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+web      | 2025-08-10 11:52:38.685 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+web      | 2025-08-10 11:52:38.685 |     return self._execute_internal(
+web      | 2025-08-10 11:52:38.685 |            ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+web      | 2025-08-10 11:52:38.685 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+web      | 2025-08-10 11:52:38.685 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+web      | 2025-08-10 11:52:38.685 |     result = conn.execute(
+web      | 2025-08-10 11:52:38.685 |              ^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1413, in execute
+web      | 2025-08-10 11:52:38.685 |     return meth(
+web      | 2025-08-10 11:52:38.685 |            ^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+web      | 2025-08-10 11:52:38.685 |     return connection._execute_clauseelement(
+web      | 2025-08-10 11:52:38.685 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+web      | 2025-08-10 11:52:38.685 |     ret = self._execute_context(
+web      | 2025-08-10 11:52:38.685 |           ^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1840, in _execute_context
+web      | 2025-08-10 11:52:38.685 |     return self._exec_single_context(
+web      | 2025-08-10 11:52:38.685 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1980, in _exec_single_context
+web      | 2025-08-10 11:52:38.685 |     self._handle_dbapi_exception(
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2349, in _handle_dbapi_exception
+web      | 2025-08-10 11:52:38.685 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:38.685 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:38.685 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:38.685 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:38.685 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:38.685 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:38.685 |                                                              ^
+web      | 2025-08-10 11:52:38.685 | 
+web      | 2025-08-10 11:52:38.685 | [SQL: SELECT count(*) AS count_1 
+web      | 2025-08-10 11:52:38.685 | FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+web      | 2025-08-10 11:52:38.685 | FROM battery) AS anon_1]
+web      | 2025-08-10 11:52:38.685 | (Background on this error at: https://sqlalche.me/e/20/f405)
+postgres | 2025-08-10 11:52:44.513 | 2025-08-10 06:22:44.513 UTC [42] ERROR:  column battery.warranty_start_date does not exist at character 490
+postgres | 2025-08-10 11:52:44.513 | 2025-08-10 06:22:44.513 UTC [42] STATEMENT:  SELECT count(*) AS count_1 
+postgres | 2025-08-10 11:52:44.513 | 	FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+postgres | 2025-08-10 11:52:44.513 | 	FROM battery) AS anon_1
+web      | 2025-08-10 11:52:44.515 | ERROR:app:Exception on /dashboard [GET]
+web      | 2025-08-10 11:52:44.515 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:44.515 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:44.515 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:44.515 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:44.515 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:44.515 | psycopg2.errors.UndefinedColumn: column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:44.515 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:44.515 |                                                              ^
+web      | 2025-08-10 11:52:44.515 | 
+web      | 2025-08-10 11:52:44.515 | 
+web      | 2025-08-10 11:52:44.515 | The above exception was the direct cause of the following exception:
+web      | 2025-08-10 11:52:44.515 | 
+web      | 2025-08-10 11:52:44.515 | Traceback (most recent call last):
+web      | 2025-08-10 11:52:44.515 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 1511, in wsgi_app
+web      | 2025-08-10 11:52:44.515 |     response = self.full_dispatch_request()
+web      | 2025-08-10 11:52:44.515 |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.515 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 919, in full_dispatch_request
+web      | 2025-08-10 11:52:44.515 |     rv = self.handle_user_exception(e)
+web      | 2025-08-10 11:52:44.516 |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+web      | 2025-08-10 11:52:44.516 |     rv = self.dispatch_request()
+web      | 2025-08-10 11:52:44.516 |          ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+web      | 2025-08-10 11:52:44.516 |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+web      | 2025-08-10 11:52:44.516 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/flask_login/utils.py", line 290, in decorated_view
+web      | 2025-08-10 11:52:44.516 |     return current_app.ensure_sync(func)(*args, **kwargs)
+web      | 2025-08-10 11:52:44.516 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/app/routes.py", line 149, in dashboard
+web      | 2025-08-10 11:52:44.516 |     total_batteries = Battery.query.count()
+web      | 2025-08-10 11:52:44.516 |                       ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 3146, in count
+web      | 2025-08-10 11:52:44.516 |     self._legacy_from_self(col).enable_eagerloads(False).scalar()
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2835, in scalar
+web      | 2025-08-10 11:52:44.516 |     ret = self.one()
+web      | 2025-08-10 11:52:44.516 |           ^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2808, in one
+web      | 2025-08-10 11:52:44.516 |     return self._iter().one()  # type: ignore
+web      | 2025-08-10 11:52:44.516 |            ^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2857, in _iter
+web      | 2025-08-10 11:52:44.516 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+web      | 2025-08-10 11:52:44.516 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+web      | 2025-08-10 11:52:44.516 |     return self._execute_internal(
+web      | 2025-08-10 11:52:44.516 |            ^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+web      | 2025-08-10 11:52:44.516 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+web      | 2025-08-10 11:52:44.516 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+web      | 2025-08-10 11:52:44.516 |     result = conn.execute(
+web      | 2025-08-10 11:52:44.516 |              ^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1413, in execute
+web      | 2025-08-10 11:52:44.516 |     return meth(
+web      | 2025-08-10 11:52:44.516 |            ^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+web      | 2025-08-10 11:52:44.516 |     return connection._execute_clauseelement(
+web      | 2025-08-10 11:52:44.516 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+web      | 2025-08-10 11:52:44.516 |     ret = self._execute_context(
+web      | 2025-08-10 11:52:44.516 |           ^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1840, in _execute_context
+web      | 2025-08-10 11:52:44.516 |     return self._exec_single_context(
+web      | 2025-08-10 11:52:44.516 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1980, in _exec_single_context
+web      | 2025-08-10 11:52:44.516 |     self._handle_dbapi_exception(
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2349, in _handle_dbapi_exception
+web      | 2025-08-10 11:52:44.516 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1961, in _exec_single_context
+web      | 2025-08-10 11:52:44.516 |     self.dialect.do_execute(
+web      | 2025-08-10 11:52:44.516 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 944, in do_execute
+web      | 2025-08-10 11:52:44.516 |     cursor.execute(statement, parameters)
+web      | 2025-08-10 11:52:44.516 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column battery.warranty_start_date does not exist
+web      | 2025-08-10 11:52:44.516 | LINE 2: ...p_charge, battery.is_pickup AS battery_is_pickup, battery.wa...
+web      | 2025-08-10 11:52:44.516 |                                                              ^
+web      | 2025-08-10 11:52:44.516 | 
+web      | 2025-08-10 11:52:44.516 | [SQL: SELECT count(*) AS count_1 
+web      | 2025-08-10 11:52:44.516 | FROM (SELECT battery.id AS battery_id_1, battery.battery_id AS battery_battery_id, battery.customer_id AS battery_customer_id, battery.battery_type AS battery_battery_type, battery.voltage AS battery_voltage, battery.capacity AS battery_capacity, battery.status AS battery_status, battery.inward_date AS battery_inward_date, battery.service_price AS battery_service_price, battery.pickup_charge AS battery_pickup_charge, battery.is_pickup AS battery_is_pickup, battery.warranty_start_date AS battery_warranty_start_date, battery.is_warranty_repair AS battery_is_warranty_repair, battery.warranty_repair_count AS battery_warranty_repair_count 
+web      | 2025-08-10 11:52:44.516 | FROM battery) AS anon_1]
+web      | 2025-08-10 11:52:44.516 | (Background on this error at: https://sqlalche.me/e/20/f405)
+postgres | 2025-08-10 11:56:50.777 | 2025-08-10 06:26:50.777 UTC [28] LOG:  checkpoint starting: time
+postgres | 2025-08-10 11:56:50.824 | 2025-08-10 06:26:50.824 UTC [28] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.011 s, sync=0.003 s, total=0.048 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB
